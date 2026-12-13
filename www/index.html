@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>India Fleet Routes — Live Dispatch &amp; Routing Model</title>
+  <link rel="stylesheet" href="lib/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <div id="hud" class="hud hidden" aria-live="polite">
+    <div class="hud-top">
+      <div>
+        <span id="hud-unit" class="badge">TRK-01</span>
+        <strong id="hud-status">Ready</strong>
+      </div>
+      <span id="hud-speed" class="mono">0 km/h</span>
+    </div>
+    <div class="progress-track"><div id="hud-bar" class="progress-fill"></div></div>
+    <div class="hud-stats">
+      <div><small>Covered</small><span id="hud-dist">0 / 0 km</span></div>
+      <div><small>Next Stop</small><span id="hud-next">—</span></div>
+      <div><small>Rem. ETA</small><span id="hud-eta">—</span></div>
+      <div><small>Fuel / Cost</small><span id="hud-cost">—</span></div>
+    </div>
+  </div>
+
+  <aside id="panel">
+    <div class="panel-head">
+      <div>
+        <h1>India Fleet Routes</h1>
+        <p class="subtitle">Multi-stop optimization &amp; live dispatch simulator</p>
+      </div>
+      <button id="toggle-panel" class="icon-btn" type="button" title="Collapse panel" aria-label="Toggle panel">▾</button>
+    </div>
+
+    <div id="panel-body">
+      <div class="fleet-tabs" id="fleet-tabs" role="tablist" aria-label="Fleet vehicles"></div>
+
+      <div class="field-row">
+        <label class="sr-only" for="vehicle-type">Vehicle profile</label>
+        <select id="vehicle-type" title="Vehicle profile"></select>
+        <select id="preset-select" title="Load demo corridor">
+          <option value="">Demo corridors…</option>
+          <option value="dm">Delhi – Mumbai Corridor</option>
+          <option value="south">South Freight Triangle</option>
+          <option value="port">Gujarat – Kolkata Port Link</option>
+        </select>
+      </div>
+
+      <div class="search-wrap">
+        <input id="q" placeholder="Search city, port, state — or: Delhi to Mumbai to Chennai" autocomplete="off" enterkeyhint="search">
+        <div id="sug"></div>
+      </div>
+
+      <div id="stops" class="stops-list"></div>
+
+      <div class="btn-row">
+        <button id="go" class="btn-primary" type="button">Build Route</button>
+        <button id="opt" class="btn-secondary" type="button" title="Reorder intermediate stops to minimize total distance">Optimize</button>
+        <button id="clr" class="btn-ghost" type="button">Clear</button>
+      </div>
+
+      <div class="sim-bar">
+        <button id="sim-toggle" class="btn-accent" type="button">▶ Simulate</button>
+        <button id="sim-reset" class="btn-ghost" type="button" title="Reset truck to start">↺</button>
+        <select id="sim-speed" title="Simulation speed">
+          <option value="1">1× Real</option>
+          <option value="20">20× Fast</option>
+          <option value="80" selected>80× Demo</option>
+          <option value="250">250× Express</option>
+        </select>
+      </div>
+
+      <div id="info" class="info-box"></div>
+
+      <div class="btn-row footer-row">
+        <button id="sat" class="btn-ghost" type="button">Satellite</button>
+        <button id="trk" class="btn-ghost" type="button">Track Real GPS</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="lib/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
